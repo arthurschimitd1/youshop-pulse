@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {pct,money,number,riskClass} from './format';
+describe('formatadores da interface',()=>{it('formata valores em pt-BR',()=>{expect(pct(.257)).toBe('25,7%');expect(money(1234)).toContain('1.234');expect(number(3000)).toBe('3.000')});it('mapeia risco para a cor semântica',()=>{expect(riskClass('Crítico')).toBe('critical');expect(riskClass('Baixo')).toBe('low')})});
