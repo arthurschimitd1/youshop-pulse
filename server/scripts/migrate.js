@@ -1,0 +1,1 @@
+import {readFile} from 'node:fs/promises';import {pool} from '../src/database/connection.js';if(!pool)throw new Error('Configure DATABASE_URL no server/.env antes de migrar.');await pool.query(await readFile(new URL('../src/database/migrations/001_initial.sql',import.meta.url),'utf8'));await pool.end();console.log('Migração concluída.');
