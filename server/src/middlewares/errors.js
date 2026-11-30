@@ -1,0 +1,1 @@
+export function notFound(req,res){res.status(404).json({error:'Recurso não encontrado.'})}export function errorHandler(err,req,res,next){console.error(err);res.status(err.status||500).json({error:err.status?err.message:'Erro interno ao processar a solicitação.'})}
