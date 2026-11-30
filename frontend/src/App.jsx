@@ -1,0 +1,4 @@
+import {BrowserRouter,HashRouter,Routes,Route,Navigate} from 'react-router-dom';
+import Layout from './components/Layout';import Overview from './pages/Overview';import Producers from './pages/Producers';import ProducerDetail from './pages/ProducerDetail';import Interventions from './pages/Interventions';import Lab from './pages/Lab';import Simulator from './pages/Simulator';
+const Router=import.meta.env.VITE_DEMO_MODE==='static'?HashRouter:BrowserRouter;
+export default function App(){return <Router><Routes><Route element={<Layout/>}><Route index element={<Overview/>}/><Route path="produtores" element={<Producers/>}/><Route path="produtores/:id" element={<ProducerDetail/>}/><Route path="intervencoes" element={<Interventions/>}/><Route path="laboratorio" element={<Lab/>}/><Route path="simulacoes" element={<Simulator/>}/></Route><Route path="*" element={<Navigate to="/" replace/>}/></Routes></Router>}
