@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import request from 'supertest';import {app} from '../src/app.js';
+describe('API',()=>{it('informa saúde e natureza sintética da base',async()=>{const r=await request(app).get('/api/health');expect(r.status).toBe(200);expect(r.body.synthetic).toBe(true)});it('rejeita simulação com parâmetros inválidos',async()=>{const r=await request(app).post('/api/simulation').send({producerId:-1,changes:{}});expect(r.status).toBe(400)})});

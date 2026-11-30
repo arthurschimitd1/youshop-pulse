@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';import {evaluate,rocAuc,precisionAt,recallAt} from '../src/ml/evaluation/metrics.js';
+describe('métricas estatísticas',()=>{const y=[0,0,1,1],p=[.1,.3,.8,.9];it('calcula métricas de classificação e matriz de confusão',()=>{const m=evaluate(y,p);expect(m.accuracy).toBe(1);expect(m.averagePrecision).toBe(1);expect(m.brierScore).toBeCloseTo(.0375);expect(m.confusionMatrix).toEqual({tn:2,fp:0,fn:0,tp:2})});it('calcula ROC-AUC por ordenação',()=>expect(rocAuc(y,p)).toBe(1));it('calcula utilidade nos 50% prioritários',()=>{expect(precisionAt(y,p,.5)).toBe(1);expect(recallAt(y,p,.5)).toBe(1)})});
+
+it('agrupa empates de probabilidade sem depender da ordem das linhas',()=>{for(const y of [[0,0,1,1],[1,0,1,0]])expect(evaluate(y,[.5,.5,.5,.5]).averagePrecision).toBe(.5)});

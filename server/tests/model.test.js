@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {fitLogistic,predictLogistic,explainLogistic} from '../src/ml/models/logistic.js';
+describe('regressão logística',()=>{it('produz probabilidades válidas e contribuições',()=>{const X=[[0],[.1],[.8],[1]],y=[0,0,1,1],m=fitLogistic(X,y,{epochs:400});const p=predictLogistic(m,[.9]);expect(p).toBeGreaterThan(.5);expect(p).toBeLessThan(1);expect(explainLogistic(m,[.9],['x'],{}).items).toHaveLength(1)})});

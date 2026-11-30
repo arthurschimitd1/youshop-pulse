@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {fitForest,predictForest} from '../src/ml/models/forest.js';
+describe('Random Forest',()=>{it('retorna probabilidade por prevalência das árvores',()=>{const model=fitForest([[0],[.1],[.9],[1]],[0,0,1,1],{trees:8,seed:7});const p=predictForest(model,[.95]);expect(p).toBeGreaterThanOrEqual(0);expect(p).toBeLessThanOrEqual(1);expect(JSON.parse(JSON.stringify(model.model))).toBeTruthy()})});
